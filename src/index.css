@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #fff;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+
+/* Accessibility styles */
+/* -------------------------
+   Font sizes (base)
+------------------------- */
+html.font-small  { font-size: 14px; }
+html.font-medium { font-size: 16px; }
+html.font-large  { font-size: 18px; }
+
+/* -------------------------
+   Underline links
+------------------------- */
+html.a11y-underline a {
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+
+/* -------------------------
+   High contrast (simple)
+   Idée: renforcer contraste + bordures + focus
+------------------------- */
+html.a11y-contrast * {
+  text-shadow: none !important;
+}
+
+html.a11y-contrast body {
+  filter: contrast(1.15);
+}
+
+html.a11y-contrast :focus-visible {
+  outline: 3px solid #cb9966 !important;
+  outline-offset: 2px !important;
+}
+
+/* Optionnel: augmenter la visibilité des bordures */
+html.a11y-contrast .border,
+html.a11y-contrast [class*="border-"] {
+  border-color: rgba(203, 153, 102, 0.65) !important;
+}
+
+/* -------------------------
+   Daltonism (approximation)
+   (il n’existe pas de “vrai” mode daltonisme CSS universel;
+    on simule en réduisant saturation/ajustant contraste)
+------------------------- */
+/* Mode daltonisme */
+html.a11y-daltonism {
+  --accent-color: #707a89; /* bleu accessible */
+  --accent-soft: rgb(153, 160, 183);
+  --border-accent: rgb(181, 192, 208);
+}
+
+/* Remplacement du gold */
+html.a11y-daltonism .text-\[\#cb9966\] {
+  color: var(--accent-color) !important;
+}
+
+html.a11y-daltonism .bg-\[\#cb9966\] {
+  background-color: var(--accent-color) !important;
+}
+
+html.a11y-daltonism .border-\[\#cb9966\] {
+  border-color: var(--border-accent) !important;
+}
+
+
+
+/* underline links option */
+.underline-links a {
+  text-decoration: underline;
+}
+
+/* font size option */
+:root[data-font-size="small"] { font-size: 14px; }
+:root[data-font-size="medium"] { font-size: 16px; }
+:root[data-font-size="large"] { font-size: 18px; }
+
+/* high contrast (simple) */
+.high-contrast {
+  filter: contrast(1.2);
+}
+
+
+/* Custom hover for native select options */
+select option:hover,
+select option:focus {
+  background-color: #cb9966 !important;
+  color: white !important;
+}
+
+/* Animations */
+/* 1 item visible, track translateX de 0 -> -50% (car on duplique la liste) */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--marquee-duration, 30s) linear infinite;
+}
+
+/* chaque item = largeur de la “fenêtre” */
+.marquee-item {
+  width: 100%;
+  flex: 0 0 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* container du track */
+@keyframes domainMarquee {
+  0% {
+    transform: translateX(110%);
+    opacity: 0;
+  }
+
+  12% {
+    opacity: 0.25;
+  }
+
+  30% {
+    transform: translateX(0%);
+    opacity: 0.25;
+  }
+
+  70% {
+    transform: translateX(0%);
+    opacity: 0.25;
+  }
+
+  100% {
+    transform: translateX(-120%);
+    opacity: 0;
+  }
+}
+
+
+.domain-marquee {
+  animation: domainMarquee 4s linear both;
+  will-change: transform, opacity;
+}
+
